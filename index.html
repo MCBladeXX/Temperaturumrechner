@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aufgabe 3: Temperaturumrechner</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .ergebnis-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Temperaturrechner</h2>
+
+    <!-- Das Formular reagiert sofort, wenn sich die Eingabe (oninput) ändert -->
+    <form oninput="
+        let w = parseFloat(wert.value);
+        if (isNaN(w)) {
+            ausgabe.value = 'Bitte Zahl eingeben';
+        } else if (richtung.value === '1') {
+            /* Celsius nach Fahrenheit: (C * 9/5) + 32 */
+            ausgabe.value = ((w * 9 / 5) + 32).toFixed(2) + ' °F';
+        } else {
+            /* Fahrenheit nach Celsius: (F - 32) * 5/9 */
+            ausgabe.value = ((w - 32) * 5 / 9).toFixed(2) + ' °C';
+        }
+    ">
+        <!-- Menü zur Auswahl -->
+        <label for="richtung">Umrechnungsrichtung:</label>
+        <select id="richtung">
+            <option value="1">1: Celsius nach Fahrenheit</option>
+            <option value="2">2: Fahrenheit nach Celsius</option>
+        </select>
+
+        <!-- Eingabe des Werts (entspricht Console.ReadLine) -->
+        <label for="wert">Temperaturwert:</label>
+        <input type="number" id="wert" step="any" placeholder="Zahl eingeben...">
+
+        <!-- Anzeige des Ergebnisses -->
+        <div class="ergebnis-box">
+            Ergebnis: <output id="ausgabe">0.00</output>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
